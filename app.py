@@ -134,6 +134,4 @@ st.plotly_chart(fig_rf, use_container_width=True)
 
 #  SIDEBAR
 st.sidebar.header("About")
-st.sidebar.info("This dashboard visualizes the M&V process using IPMVP Option C. It Comres the 
-                savings calculated by two AI models: XGBoost and Random Foredt, trained on a dataset 
-                with 2/2 validation split.")
+st.sidebar.info("AI-M&V Dashboard using IPMVP Option C. Models: XGBoost and Random Forest.")
