@@ -10,42 +10,40 @@ st.set_page_config(page_title="AI Energy M&V Dashboard", layout="wide")
 
 st.markdown("""
 <style>
-    .stApp { background-color: #F5F7FA; }
+    .stApp { background-color: #0A0E1A; }
     .main-header {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: linear-gradient(135deg, #00CC96 0%, #00875A 100%);
         padding: 30px; border-radius: 15px; text-align: center;
-        margin-bottom: 25px; box-shadow: 0 6px 20px rgba(102,126,234,0.3);
+        margin-bottom: 25px; box-shadow: 0 6px 20px rgba(0,204,150,0.3);
     }
-    .main-header h1 { color: white; font-size: 34px; margin: 0; font-weight: 700; }
-    .main-header p { color: #E0E7FF; font-size: 16px; margin: 8px 0 0 0; }
+    .main-header h1 { color: #0A0E1A; font-size: 34px; margin: 0; font-weight: 800; }
+    .main-header p { color: #0A0E1A; font-size: 16px; margin: 8px 0 0 0; font-weight: 500; }
     .student-card {
-        background: white; padding: 18px; border-radius: 12px;
-        border: 2px solid #667eea; margin-bottom: 25px; text-align: center;
-        box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        background: #111827; padding: 18px; border-radius: 12px;
+        border: 1px solid #00CC96; margin-bottom: 25px; text-align: center;
     }
-    .student-card .name { font-size: 18px; font-weight: 700; color: #667eea; }
+    .student-card .name { font-size: 18px; font-weight: 700; color: #00CC96; }
     .kpi-card {
-        background: white; padding: 22px; border-radius: 12px;
-        border-left: 6px solid #667eea; box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        background: #111827; padding: 22px; border-radius: 12px;
+        border-left: 6px solid #00CC96; box-shadow: 0 3px 12px rgba(0,0,0,0.5);
     }
-    .kpi-card h4 { color: #64748B; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin: 0; }
-    .kpi-card p { color: #1E293B; font-size: 30px; font-weight: 700; margin: 8px 0; }
+    .kpi-card h4 { color: #6B7280; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin: 0; }
+    .kpi-card p { color: #FFFFFF; font-size: 30px; font-weight: 700; margin: 8px 0; }
     .metric-box {
-        background: white; padding: 16px; border-radius: 10px;
-        border: 1px solid #E2E8F0; text-align: center;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        background: #111827; padding: 16px; border-radius: 10px;
+        border: 1px solid #1F2937; text-align: center;
     }
-    .metric-box h4 { color: #64748B; font-size: 12px; text-transform: uppercase; margin: 0; }
-    .metric-box p { color: #1E293B; font-size: 22px; font-weight: 700; margin: 5px 0 0 0; }
+    .metric-box h4 { color: #6B7280; font-size: 12px; text-transform: uppercase; margin: 0; }
+    .metric-box p { color: #00CC96; font-size: 22px; font-weight: 700; margin: 5px 0 0 0; }
     .section-header {
-        background: linear-gradient(90deg, #667eea 0%, transparent 100%);
-        padding: 12px 20px; border-radius: 8px; border-left: 5px solid #667eea;
+        background: linear-gradient(90deg, #00CC96 0%, transparent 100%);
+        padding: 12px 20px; border-radius: 8px; border-left: 5px solid #00CC96;
         margin: 25px 0 15px 0;
     }
-    .section-header h2 { color: #1E293B; margin: 0; font-size: 22px; font-weight: 600; }
+    .section-header h2 { color: #0A0E1A; margin: 0; font-size: 22px; font-weight: 700; }
     .footer {
-        text-align: center; padding: 20px; color: #94A3B8;
-        font-size: 13px; border-top: 1px solid #E2E8F0; margin-top: 30px;
+        text-align: center; padding: 20px; color: #6B7280;
+        font-size: 13px; border-top: 1px solid #1F2937; margin-top: 30px;
     }
 </style>
 """, unsafe_allow_html=True)
