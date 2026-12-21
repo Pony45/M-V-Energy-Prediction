@@ -8,8 +8,8 @@ import numpy as np
 
 # 1. SETUP PAGE
 st.set_page_config(page_title="AI Energy M&V Dashboard", layout="wide")
-st.title("⚡ AI Energy Measurement & Verification (M&V)")
-st.markdown("**Project:** Predicting Energy Saving using IPMVP Option C based on AI Techniques")
+st.title("AI Energy Measurement & Verification (M&V)")
+st.markdown("Project: Predicting Energy Saving using IPMVP Option C based on AI Techniques")
 
 st.markdown("""
 <div style='background-color: #1E1E1E; padding: 15px; border-radius: 10px; margin-bottom: 20px;'>
@@ -38,7 +38,7 @@ baseline_data = df[df['Date'].dt.month < 11]
 ecm_data = df[df['Date'].dt.month == 11]
 features = ['Temp_C', 'Occupancy', 'Hour', 'Is_Weekend', 'Day_of_Week']
 
-# 4. TRAIN FINAL MODEL (100% Jul-Okt untuk predict Nov)
+# 4. TRAIN FINAL MODEL
 model_xgb = XGBRegressor(n_estimators=50, learning_rate=0.05, random_state=42)
 model_rf = RandomForestRegressor(n_estimators=100, random_state=42)
 
@@ -60,7 +60,7 @@ total_baseline_rf = ecm_data['Predicted_Baseline_RF'].sum()
 savings_rf = total_baseline_rf - total_actual
 savings_pct_rf = (savings_rf / total_baseline_rf) * 100
 
-# 7. METRIK KETEPATAN (Chronological 2/2 split - ikut saranan Dr)
+# 7. METRIK KETEPATAN (Chronological 2/2 split)
 train_chrono = baseline_data[baseline_data['Date'].dt.month.isin([7, 8])]
 test_chrono = baseline_data[baseline_data['Date'].dt.month.isin([9, 10])]
 
@@ -88,50 +88,79 @@ rmse_rf = np.sqrt(mean_squared_error(y_test_c, pred_rf_m))
 # ==========================================
 # BAHAGIAN 1: XGBOOST RESULTS
 # ==========================================
-st.header("🔴 1. XGBoost Model Results")
+st.header("1. XGBoost Model Results")
 col1, col2, col3 = st.columns(3)
 col1.metric("Predicted Baseline (XGB)", f"{total_baseline_xgb:.2f} kWh")
 col2.metric("Actual Usage (ECM)", f"{total_actual:.2f} kWh")
 col3.metric("Total Energy Savings (XGB)", f"{savings_xgb:.2f} kWh", f"{savings_pct_xgb:.2f}%")
 
-st.markdown("**Model Performance Metrics (XGBoost - Chronological 2/2):**")
+st.markdown("Model Performance Metrics (XGBoost - Chronological 2/2):")
 m_col1, m_col2, m_col3 = st.columns(3)
-m_col1.info(f"**R² Score:** {r2_xgb:.4f}")
-m_col2.info(f"**MAE:** {mae_xgb:.4f} kWh")
-m_col3.info(f"**RMSE:** {rmse_xgb:.4f} kWh")
+m_col1.info(f"R2 Score: {r2_xgb:.4f}")
+m_col2.info(f"MAE: {mae_xgb:.4f} kWh")
+m_col3.info(f"RMSE: {rmse_xgb:.4f} kWh")
 
 plot_data_xgb = ecm_data.head(168)
 fig_xgb = px.line(plot_data_xgb, x='Date', y=['Total_kWh_Used', 'Predicted_Baseline_XGB'],
               labels={'value': 'Energy (kWh)', 'variable': 'Legend'},
               title="Baseline vs Actual Usage (XGBoost - First 7 Days of Nov)",
               color_discrete_sequence=['#00CC96', '#EF553B'])
+fig_xgb.update_traces(mode='lines', line_shape='spline')
+fig_xgb.update_layout(
+    legend_title_text='',
+    xaxis=dict(
+        rangeslider=dict(visible=True),
+        rangeselector=dict(
+            buttons=list([
+                dict(count=1, label="1 Day", step="day", stepmode="backward"),
+                dict(count=3, label="3 Days", step="day", stepmode="backward"),
+                dict(count=7, label="7 Days", step="day", stepmode="backward"),
+                dict(step="all", label="All")
+            ])
+        )
+    )
+)
 st.plotly_chart(fig_xgb, use_container_width=True)
 
 st.markdown("---")
 
-
 # ==========================================
 # BAHAGIAN 2: RANDOM FOREST RESULTS
 # ==========================================
-st.header("🟣 2. Random Forest Model Results")
+st.header("2. Random Forest Model Results")
 col1_rf, col2_rf, col3_rf = st.columns(3)
 col1_rf.metric("Predicted Baseline (RF)", f"{total_baseline_rf:.2f} kWh")
 col2_rf.metric("Actual Usage (ECM)", f"{total_actual:.2f} kWh")
 col3_rf.metric("Total Energy Savings (RF)", f"{savings_rf:.2f} kWh", f"{savings_pct_rf:.2f}%")
 
-st.markdown("**Model Performance Metrics (Random Forest - Chronological 2/2):**")
+st.markdown("Model Performance Metrics (Random Forest - Chronological 2/2):")
 m_col1_rf, m_col2_rf, m_col3_rf = st.columns(3)
-m_col1_rf.info(f"**R² Score:** {r2_rf:.4f}")
-m_col2_rf.info(f"**MAE:** {mae_rf:.4f} kWh")
-m_col3_rf.info(f"**RMSE:** {rmse_rf:.4f} kWh")
+m_col1_rf.info(f"R2 Score: {r2_rf:.4f}")
+m_col2_rf.info(f"MAE: {mae_rf:.4f} kWh")
+m_col3_rf.info(f"RMSE: {rmse_rf:.4f} kWh")
 
 plot_data_rf = ecm_data.head(168)
 fig_rf = px.line(plot_data_rf, x='Date', y=['Total_kWh_Used', 'Predicted_Baseline_RF'],
               labels={'value': 'Energy (kWh)', 'variable': 'Legend'},
               title="Baseline vs Actual Usage (Random Forest - First 7 Days of Nov)",
               color_discrete_sequence=['#00CC96', '#AB63FA'])
+fig_rf.update_traces(mode='lines', line_shape='spline')
+fig_rf.update_layout(
+    legend_title_text='',
+    xaxis=dict(
+        rangeslider=dict(visible=True),
+        rangeselector=dict(
+            buttons=list([
+                dict(count=1, label="1 Day", step="day", stepmode="backward"),
+                dict(count=3, label="3 Days", step="day", stepmode="backward"),
+                dict(count=7, label="7 Days", step="day", stepmode="backward"),
+                dict(step="all", label="All")
+            ])
+        )
+    )
+)
 st.plotly_chart(fig_rf, use_container_width=True)
 
-#  SIDEBAR
+# SIDEBAR
 st.sidebar.header("About")
 st.sidebar.info("AI-M&V Dashboard using IPMVP Option C. Models: XGBoost and Random Forest.")
