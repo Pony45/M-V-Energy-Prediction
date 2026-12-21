@@ -105,7 +105,7 @@ fig_xgb = px.line(plot_data_xgb, x='Date', y=['Total_kWh_Used', 'Predicted_Basel
               labels={'value': 'Energy (kWh)', 'variable': 'Legend'},
               title="Baseline vs Actual Usage (XGBoost - First 7 Days of Nov)",
               color_discrete_sequence=['#00CC96', '#EF553B'])
-fig_xgb.update_traces(mode='lines', line_shape='spline')
+fig_xgb.update_traces(mode='lines')
 fig_xgb.update_layout(
     legend_title_text='',
     xaxis=dict(
@@ -144,7 +144,7 @@ fig_rf = px.line(plot_data_rf, x='Date', y=['Total_kWh_Used', 'Predicted_Baselin
               labels={'value': 'Energy (kWh)', 'variable': 'Legend'},
               title="Baseline vs Actual Usage (Random Forest - First 7 Days of Nov)",
               color_discrete_sequence=['#00CC96', '#AB63FA'])
-fig_rf.update_traces(mode='lines', line_shape='spline')
+fig_rf.update_traces(mode='lines')
 fig_rf.update_layout(
     legend_title_text='',
     xaxis=dict(
